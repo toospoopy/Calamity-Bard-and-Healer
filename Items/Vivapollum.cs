@@ -14,7 +14,7 @@ namespace CalamityBardHealer.Items
 	public class Vivapollum : BardItem
 	{
 		private int bubbleTorrent = -1;
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropy");
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropyLegacy");
 		public override BardInstrumentType InstrumentType => BardInstrumentType.Brass;
 		public override void SetStaticDefaults() {
 			base.Item.ResearchUnlockCount = 1;
@@ -36,7 +36,7 @@ namespace CalamityBardHealer.Items
 			base.Item.damage = 3355;
 			base.Item.crit = 16;
 			base.Item.value = 12000;
-			if(ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) base.Item.rare = entropy.Find<ModRarity>("AbyssalBlue").Type;
+			if(ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) base.Item.rare = entropy.Find<ModRarity>("AbyssalBlue").Type;
 			else base.Item.rare = 11;
 			base.Item.knockBack = 6.5f;
 			base.Item.noMelee = true;
@@ -54,7 +54,7 @@ namespace CalamityBardHealer.Items
 			if(bubbleTorrent == 0 && player.GetThoriumPlayer().bardResource >= player.GetThoriumPlayer().bardResourceMax2) bubbleTorrent = -1;
 		}
 		public override void AddRecipes() {
-			if(ModLoader.TryGetMod("CalamityMod", out Mod calamity) && ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) CreateRecipe().AddIngredient(ModContent.ItemType<Items.OldDukesWisdom>()).AddIngredient(entropy.Find<ModItem>("WyrmTooth").Type, 10).AddIngredient(calamity.Find<ModItem>("ShadowspecBar").Type, 5).AddTile(entropy.Find<ModTile>("AbyssalAltarTile").Type).Register();
+			if(ModLoader.TryGetMod("CalamityMod", out Mod calamity) && ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) CreateRecipe().AddIngredient(ModContent.ItemType<Items.OldDukesWisdom>()).AddIngredient(entropy.Find<ModItem>("WyrmTooth").Type, 10).AddIngredient(calamity.Find<ModItem>("ShadowspecBar").Type, 5).AddTile(entropy.Find<ModTile>("AbyssalAltarTile").Type).Register();
 		}
 		public override bool BardShoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Vector2 muzzleOffset = Vector2.Normalize(velocity);

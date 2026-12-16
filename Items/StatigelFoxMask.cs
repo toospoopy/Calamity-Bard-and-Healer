@@ -1,7 +1,6 @@
 using Terraria;
 using Terraria.ModLoader;
 using ThoriumMod;
-using CalamityMod.CalPlayer;
 using CalamityMod.ExtraJumps;
 
 namespace CalamityBardHealer.Items
@@ -29,7 +28,6 @@ namespace CalamityBardHealer.Items
 			player.GetModPlayer<ThoriumPlayer>().healBonus += 4;
 		}
 		public override void UpdateArmorSet(Player player) {
-			player.GetModPlayer<CalamityPlayer>().statigelSet = true;
 			player.GetJumpState<StatigelJump>().Enable();
 			Player.jumpHeight += 5;
 			player.jumpSpeedBoost += 0.6f;

@@ -10,7 +10,7 @@ namespace CalamityBardHealer.Items
 {
 	public class Procioplexon : ScytheItem
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropy");
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropyLegacy");
 		private int swingDirection = 0;
 		internal int spin = 0;
 		public override void SetStaticDefaults() {
@@ -24,7 +24,7 @@ namespace CalamityBardHealer.Items
 			base.Item.width = 90;
 			base.Item.height = 154;
 			base.Item.value = 12000;
-			if(ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) base.Item.rare = entropy.Find<ModRarity>("AbyssalBlue").Type;
+			if(ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) base.Item.rare = entropy.Find<ModRarity>("AbyssalBlue").Type;
 			else base.Item.rare = 11;
 			base.Item.holdStyle = 6;
 			base.Item.useStyle = 100;
@@ -49,7 +49,7 @@ namespace CalamityBardHealer.Items
 			return false;
 		}
 		public override void AddRecipes() {
-			if(ModLoader.TryGetMod("CalamityMod", out Mod calamity) && ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) CreateRecipe().AddIngredient(ModContent.ItemType<Items.PhoenicianBeak>()).AddIngredient(entropy.Find<ModItem>("WyrmTooth").Type, 10).AddIngredient(calamity.Find<ModItem>("ShadowspecBar").Type, 5).AddTile(entropy.Find<ModTile>("AbyssalAltarTile").Type).Register();
+			if(ModLoader.TryGetMod("CalamityMod", out Mod calamity) && ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) CreateRecipe().AddIngredient(ModContent.ItemType<Items.PhoenicianBeak>()).AddIngredient(entropy.Find<ModItem>("WyrmTooth").Type, 10).AddIngredient(calamity.Find<ModItem>("ShadowspecBar").Type, 5).AddTile(entropy.Find<ModTile>("AbyssalAltarTile").Type).Register();
 		}
 		public override void HoldStyle(Player player, Rectangle itemFrame) => player.itemLocation += new Vector2(-24f, 36f) * player.Directions;
 		public override void UseStyle(Player player, Rectangle itemFrame) => player.itemLocation = Vector2.Zero;
