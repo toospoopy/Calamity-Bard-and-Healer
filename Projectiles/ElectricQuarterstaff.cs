@@ -14,14 +14,10 @@ namespace CalamityBardHealer.Projectiles
 		}
 		public override void SafeSetDefaults() {
 			base.Projectile.Size = new Vector2(152f);
-			this.dustCount = 1;
 			this.dustType = 226;
+			this.dustScale = 0.75f;
+			this.dustNoGravity = true;
 			this.dustOffset = new Vector2(-9f, 9f);
-		}
-		public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex) {
-			dust.scale = Main.rand.NextFloat(0.6f, 0.9f);
-			dust.velocity += Main.rand.NextVector2Circular(5f, 5f);
-			dust.noGravity = !Main.rand.NextBool(5);
 		}
 		public override void OnFirstHit(NPC target, NPC.HitInfo hit, int damageDone) {
 			if(Main.myPlayer == base.Projectile.owner) {

@@ -7,11 +7,11 @@ using CalamityEntropy.Content.Particles;
 
 namespace CalamityBardHealer.Projectiles
 {
-	[ExtendsFromMod("CalamityEntropy")]
-	[JITWhenModsEnabled("CalamityEntropy")]
+	[ExtendsFromMod("CalamityEntropyLegacy")]
+	[JITWhenModsEnabled("CalamityEntropyLegacy")]
 	public class ProcioplexonVortex : ModProjectile
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropy");
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropyLegacy");
 		public override string Texture => "ThoriumMod/Projectiles/WhirlBlast";
 		public override void SetStaticDefaults() {
 			if(!ModLoader.TryGetMod("Redemption", out Mod mor)) return;
@@ -47,7 +47,7 @@ namespace CalamityBardHealer.Projectiles
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
 			CalamityEntropy.CalamityEntropy.Instance.screenShakeAmp = 2f;
 			EParticle.NewParticle(new AbyssalLine(), target.Center, Vector2.Zero, Color.White, 1f, 1f, true, BlendState.Additive, CEUtils.randomRot(), -1);
-			if(ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
+			if(ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
 		}
 		public override bool PreDraw(ref Color lightColor) {
 			Texture2D texture = (Texture2D)ModContent.Request<Texture2D>(Texture);

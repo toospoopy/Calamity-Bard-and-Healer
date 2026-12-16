@@ -19,6 +19,5 @@ namespace CalamityBardHealer.Projectiles
 				NetMessage.SendData(27, -1, -1, null, p);
 			}
 		}
-		public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex) => dust.rotation = (Projectile.Center - dust.position).ToRotation() - MathHelper.PiOver2;
 	}
 }

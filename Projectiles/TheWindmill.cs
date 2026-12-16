@@ -15,7 +15,6 @@ namespace CalamityBardHealer.Projectiles
 		public override void SafeSetDefaults() {
 			base.Projectile.Size = new Vector2(104f);
 			base.Projectile.scale = 1.15f;
-			this.dustCount = 2;
 			this.dustType = 59;
 			this.dustOffset = new Vector2(-10f, 6f);
 		}

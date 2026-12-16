@@ -92,7 +92,7 @@ namespace CalamityBardHealer.Projectiles
 			if(Projectile.ai[1] > 0f) if(--Projectile.ai[1] == 0f) if(player.HeldItem.ModItem is Items.TimesOldRoman modItem) modItem.oldVelocity = Projectile.velocity;
 			return false;
 		}
-		public override void SafeOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => CanGiveScytheCharge = true;
+		public override void SafeOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => Projectile.localAI[0] = 0f;
 		public override void SendExtraAI(BinaryWriter writer) {
 			writer.Write(startPoint);
 			writer.Write(scaleMultiplier);

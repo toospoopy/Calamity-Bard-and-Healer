@@ -10,9 +10,9 @@ namespace CalamityBardHealer.Projectiles
 {
 	public class Vivapollum : BardProjectile
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropy");
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropyLegacy");
 		public override string Texture => "ThoriumMod/Projectiles/Boss/BubbleBomb";
-		public override string GlowTexture => "CalamityEntropy/Assets/Extra/Glow";
+		public override string GlowTexture => "CalamityEntropyLegacy/Assets/Extra/Glow";
 		public override BardInstrumentType InstrumentType => BardInstrumentType.Brass;
 		public override void SetStaticDefaults() {
 			if(!ModLoader.TryGetMod("Redemption", out Mod mor)) return;
@@ -35,7 +35,7 @@ namespace CalamityBardHealer.Projectiles
 			base.Projectile.rotation += Projectile.direction * 0.1f;
 		}
 		public override void BardOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if(ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
+			if(ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
 		}
 		public override void OnKill(int timeLeft) {
 			if(Main.myPlayer == Projectile.owner) NetMessage.SendData(27, -1, -1, null, Projectile.NewProjectile(Projectile.GetSource_FromAI(), base.Projectile.Center, Main.rand.NextVector2CircularEdge(12f, 12f) * Main.rand.Next(9, 12) * 0.1f, ModContent.ProjectileType<Projectiles.VivapollumExplosion>(), base.Projectile.damage, base.Projectile.knockBack, base.Projectile.owner));

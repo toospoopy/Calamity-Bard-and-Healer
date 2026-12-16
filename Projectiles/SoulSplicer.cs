@@ -18,14 +18,11 @@ namespace CalamityBardHealer.Projectiles
 			base.Projectile.scale = 1.15f;
 			base.Projectile.extraUpdates = 1;
 			base.Projectile.ArmorPenetration = 10;
-			this.dustCount = 2;
 			this.dustType = 135;
+			this.dustAlpha = 100;
+			this.dustScale = 1.5f;
+			this.dustNoGravity = true;
 			this.dustOffset = new Vector2(-12f, 36f);
-		}
-		public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex) {
-			dust.noGravity = true;
-			dust.alpha = 100;
-			dust.scale *= 1.5f;
 		}
 		public override bool PreDraw(ref Color lightColor) {
 			lightColor *= MathHelper.Lerp(1f, 0f, (float)base.Projectile.alpha / 255f);

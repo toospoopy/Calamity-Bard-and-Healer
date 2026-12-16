@@ -33,7 +33,7 @@ namespace CalamityBardHealer.Projectiles
 		}
 		public override void AI() => Projectile.rotation = Projectile.velocity.ToRotation();
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if(ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
+			if(ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
 		}
 		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
 			float point = 0f;

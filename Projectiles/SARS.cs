@@ -16,14 +16,11 @@ namespace CalamityBardHealer.Projectiles
 			base.Projectile.Size = new Vector2(142f);
 			base.Projectile.scale = 1.25f;
 			base.Projectile.ArmorPenetration = 20;
-			this.dustCount = 2;
 			this.dustType = 89;
+			this.dustAlpha = 100;
+			this.dustScale = 1.6f;
+			this.dustNoGravity = true;
 			this.dustOffset = new Vector2(-8f, 36f);
-		}
-		public override void ModifyDust(Dust dust, Vector2 position, int scytheIndex) {
-			dust.scale = 1.6f;
-			dust.noGravity = true;
-			dust.alpha = 100;
 		}
 		public override void SafeAI() {
 			if(Main.myPlayer == base.Projectile.owner && base.Projectile.timeLeft == 1) {

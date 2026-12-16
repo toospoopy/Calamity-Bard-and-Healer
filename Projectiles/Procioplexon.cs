@@ -13,7 +13,7 @@ namespace CalamityBardHealer.Projectiles
 {
 	public class Procioplexon : ScythePro
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropy");
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropyLegacy");
 		private bool shouldSpin = false;
 		public override string Texture => "CalamityBardHealer/Items/Procioplexon";
 		public override void SafeSetStaticDefaults() {
@@ -154,7 +154,7 @@ namespace CalamityBardHealer.Projectiles
 				dust.velocity = velOffset;
 				dust.scale = Main.rand.NextFloat(0.6f, 0.9f);
 			}
-			if(ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
+			if(ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
 		}
 		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
 			float point = 0f;

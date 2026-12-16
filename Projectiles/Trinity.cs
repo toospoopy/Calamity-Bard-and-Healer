@@ -19,7 +19,6 @@ namespace CalamityBardHealer.Projectiles
 		public override void SafeSetDefaults() {
 			base.Projectile.Size = new Vector2(144f);
 			base.Projectile.scale = 1.1f;
-			base.scytheCount = 3;
 			base.rotationSpeed *= 1.5f;
 		}
 		public override bool PreAI() {

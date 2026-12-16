@@ -11,8 +11,8 @@ namespace CalamityBardHealer.Projectiles
 {
 	public class VivapollumExplosion : BardProjectile
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropy");
-		public override string Texture => "CalamityEntropy/Assets/Extra/shockwave";
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityEntropyLegacy");
+		public override string Texture => "CalamityEntropyLegacy/Assets/Extra/shockwave";
 		public override void SetStaticDefaults() {
 			if(!ModLoader.TryGetMod("Redemption", out Mod mor)) return;
 			mor.Call("addElementProj", 3, base.Projectile.type);
@@ -32,7 +32,7 @@ namespace CalamityBardHealer.Projectiles
 			base.Projectile.timeLeft = 20;
 		}
 		public override void BardOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-			if(ModLoader.TryGetMod("CalamityEntropy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
+			if(ModLoader.TryGetMod("CalamityEntropyLegacy", out Mod entropy)) target.AddBuff(entropy.Find<ModBuff>("LifeOppress").Type, 600);
 		}
 		public override bool PreDraw(ref Color lightColor) {
 			lightColor = Color.SlateBlue;
