@@ -8,7 +8,7 @@ namespace CalamityBardHealer
 {
 	public class CalamityArmorChanges : GlobalItem
 	{
-		public override bool AppliesToEntity(Item item, bool lateInstatiation) => (item.ModItem?.Mod.Name == "CalamityMod" && (item.ModItem?.Name == "AstralBreastplate" || item.ModItem?.Name == "AstralHelm" || item.ModItem?.Name == "DemonshadeGreaves" || item.ModItem?.Name == "DemonshadeHelm" || item.ModItem?.Name == "WulfrumJacket")) || (item.ModItem?.Mod.Name == "CalamityEntropy" && (item.ModItem?.Name == "VoidFaquirBodyArmor" || item.ModItem?.Name == "VoidFaquirCuises"));
+		public override bool AppliesToEntity(Item item, bool lateInstatiation) => (item.ModItem?.Mod.Name == "CalamityMod" && (item.ModItem?.Name == "AstralBreastplate" || item.ModItem?.Name == "AstralHelm" || item.ModItem?.Name == "DemonshadeGreaves" || item.ModItem?.Name == "DemonshadeHelm" || item.ModItem?.Name == "WulfrumJacket")) || (item.ModItem?.Mod.Name == "CalamityEntropyLegacy" && (item.ModItem?.Name == "VoidFaquirBodyArmor" || item.ModItem?.Name == "VoidFaquirCuises"));
 		public override void UpdateEquip(Item item, Player player) {
 			if(item.ModItem?.Name == "AstralBreastplate") {
 				player.GetModPlayer<ThoriumPlayer>().bardResourceMax2 += 6;
@@ -36,7 +36,7 @@ namespace CalamityBardHealer
 			else if(item.ModItem?.Name == "WulfrumJacket") player.GetModPlayer<ThoriumPlayer>().bardRangeBoost += 125;
 		}
 		public override void ModifyTooltips(Item item, List<TooltipLine> tooltips) {
-			if(item.ModItem?.Mod.Name == "CalamityEntropy" && (item.ModItem?.Name == "VoidFaquirBodyArmor" || item.ModItem?.Name == "VoidFaquirCuises") && (Main.LocalPlayer.armor[0].ModItem?.Name == "VoidFaquirBiretta" || Main.LocalPlayer.armor[0].ModItem?.Name == "VoidFaquirChapeau") && Main.LocalPlayer.armor[1].ModItem?.Name == "VoidFaquirBodyArmor" && Main.LocalPlayer.armor[2].ModItem?.Name == "VoidFaquirCuises") tooltips.Add(new TooltipLine(item.ModItem.Mod, "Armor Bonus", Language.GetTextValue("Mods.CalamityBardHealer.Items." + Main.LocalPlayer.armor[0].ModItem?.Name + ".SetBonus")));
+			if(item.ModItem?.Mod.Name == "CalamityEntropyLegacy" && (item.ModItem?.Name == "VoidFaquirBodyArmor" || item.ModItem?.Name == "VoidFaquirCuises") && (Main.LocalPlayer.armor[0].ModItem?.Name == "VoidFaquirBiretta" || Main.LocalPlayer.armor[0].ModItem?.Name == "VoidFaquirChapeau") && Main.LocalPlayer.armor[1].ModItem?.Name == "VoidFaquirBodyArmor" && Main.LocalPlayer.armor[2].ModItem?.Name == "VoidFaquirCuises") tooltips.Add(new TooltipLine(item.ModItem.Mod, "Armor Bonus", Language.GetTextValue("Mods.CalamityBardHealer.Items." + Main.LocalPlayer.armor[0].ModItem?.Name + ".SetBonus")));
 			string newTooltip = Language.GetTextValue("Mods.CalamityBardHealer.ItemDescriptions." + item.ModItem?.Name);
 			if(string.IsNullOrWhiteSpace(newTooltip) || newTooltip.Contains("Mods.CalamityBardHealer.ItemDescriptions.")) return;
 			foreach(TooltipLine m in tooltips) if(m.Mod == "Terraria" && m.Name == "Tooltip0") m.Text = newTooltip + "\n" + m.Text;

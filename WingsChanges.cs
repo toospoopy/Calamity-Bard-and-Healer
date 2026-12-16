@@ -30,7 +30,7 @@ namespace CalamityBardHealer
 				if(item.ModItem?.Name == "DreadWings" && player.armor[0].ModItem?.Name == "DreadSkull" && player.armor[1].ModItem?.Name == "DreadChestPlate" && player.armor[2].ModItem?.Name == "DreadGreaves") player.GetModPlayer<ThorlamityPlayer>().dreadWings = true;
 				if(item.ModItem?.Name == "DemonBloodWings" && player.armor[0].ModItem?.Name == "DemonBloodHelmet" && player.armor[1].ModItem?.Name == "DemonBloodBreastPlate" && player.armor[2].ModItem?.Name == "DemonBloodGreaves") player.GetModPlayer<ThorlamityPlayer>().demonBloodWings = true;
 				if(item.ModItem?.Name == "TitanWings" && (player.armor[0].ModItem?.Name == "TitanHelmet" || player.armor[0].ModItem?.Name == "TitanHeadgear" || player.armor[0].ModItem?.Name == "TitanMask") && player.armor[1].ModItem?.Name == "TitanBreastplate" && player.armor[2].ModItem?.Name == "TitanGreaves") {
-					player.GetModPlayer<ThoriumPlayer>().thoriumEndurance += 0.15f;
+					player.endurance += 0.15f;
 					player.GetDamage(DamageClass.Generic) += 0.15f;
 				}
 				if(item.ModItem?.Name == "CelestialCarrier" && player.armor[0].ModItem?.Name == "CelestialCrown" && player.armor[1].ModItem?.Name == "CelestialVestment" && player.armor[2].ModItem?.Name == "CelestialLeggings") player.GetModPlayer<ThoriumPlayer>().healBonus += 4;

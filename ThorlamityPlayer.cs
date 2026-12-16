@@ -156,7 +156,7 @@ namespace CalamityBardHealer
 				Player.GetModPlayer<ThoriumPlayer>().healBonus += 7;
 				Player.setBonus = Terraria.Localization.Language.GetTextValue("Mods.CalamityBardHealer.ItemDescriptions.OmegaBlueSet") + "\n" + Player.setBonus;
 			}
-			if(Player.GetModPlayer<CalamityPlayer>().godSlayerThrowing || Player.GetModPlayer<CalamityPlayer>().dsSetBonus) Player.GetModPlayer<ThoriumPlayer>().techPointsMax++;
+			if(Player.GetModPlayer<CalamityPlayer>().godSlayerThrowing || Player.GetModPlayer<CalamityPlayer>().demonshadeSet) Player.GetModPlayer<ThoriumPlayer>().techPointsMax++;
 			if(Player.GetModPlayer<CalamityPlayer>().wearingRogueArmor) Player.GetModPlayer<ThoriumPlayer>().techPointsMax++;
 		}
 		public override void PostUpdateBuffs() {
